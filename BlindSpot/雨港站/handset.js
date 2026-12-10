@@ -183,7 +183,6 @@ photo.src=doorPhoto;
 drawPhone();
 function resumePhone(){
   dialogue.hidden=callState!=='talk';
-  if(callState==='incoming'){tone(660,.28);tone(880,.35,.21)}
 }
 function suspendPhone(){dialogue.hidden=true}
 function nextLine(){
@@ -216,6 +215,7 @@ function touchPhone(){
   if(hit?.object!==touchscreen)return;
   const x=hit.uv.x*540,y=(1-hit.uv.y)*1080;
   if(phoneDisabled)return;
+  playSound('touch');
   if(y>=1030&&['attachment','book','notes','note'].includes(callState)){callState='home';drawPhone();return}
   if(callState==='home'){touchHome(x,y);return}
   if(callState==='book'){
@@ -234,7 +234,7 @@ function touchPhone(){
   if(callState==='dial'&&x>72&&x<468&&y>812&&y<926){cutLine();return}
   if(callState==='incoming' && x>72 && x<468 && y>812 && y<926){
     callState='talk';
-    tone(530,.16);
+    stopSoundLoop('phone');
     nextLine();
   }else if(callState==='attachment' && x>54 && x<486 && y>667 && y<762){
     callState='note';

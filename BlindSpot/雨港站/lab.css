@@ -11,6 +11,9 @@
 #lab i{font:34px monospace;color:var(--aqua)}
 #lab em{color:var(--amber);font-size:.75em;font-style:normal;border-left:1px solid var(--rule);padding-left:20px}
 #lab #leave{margin-left:auto;font-size:.8em}
+#lab #skipDecode{font-size:.8em;color:var(--aqua);border:1px solid var(--rule)}
+#lab #skipDecode:not([hidden]){margin-left:auto}
+#lab #skipDecode:not([hidden]) + #leave{margin-left:0}
 #lab main{display:grid;grid-template-columns:56fr 44fr;gap:2vw;padding:2vw 3vw;max-width:1740px;margin:auto}
 .evidence,.params{display:flex;flex-direction:column;gap:15px;min-width:0}
 #visual{position:relative;overflow:hidden;border:1px solid #486a6a;flex:1;min-height:210px;display:grid;place-items:center;background:#051012}

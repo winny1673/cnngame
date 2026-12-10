@@ -11,6 +11,7 @@ function readItem(title,body){
 function enter(next,x,z,yaw=0){
   keys.clear();
   drag=null;
+  if((area===town&&next===lobby)||(area===hall&&next===flat)||(area===flat&&next===hall))playSound('door');
   area=next;
   player.set(x,0,z);
   target.set(yaw,initialPitch);
@@ -177,13 +178,14 @@ interact(lobby,0,-.1,3.78,'回到公寓前街區',()=>enter(town,1,-9.8,Math.PI)
 interact(lobby,0,0,-3.78,'進入電梯',()=>!solved?readItem('樓層管制','林沅傳的門牌照片還在手機裡。'):!records.cup?.read?readItem('值班簿','信箱旁的白瓷杯底下壓著一張登記單。'):board(1));
 const liftKeys=[];
 function pressFloor(n){
-  if(n===floorNumber){tone(270,.13);return}
+  playSound('liftKey');
+  if(n===floorNumber)return;
   if(n===3&&!pressed){
-    pressed=true;tone(180,.16);
+    pressed=true;
     liftKeys.find(b=>b.userData.floor===3).position.z=-1.157;
     return;
   }
-  tone(890,.46);
+  playSound('arrival');
   if(n===3)enter(hall,0,4.65);
   else enter(lobby,0,-2.6,Math.PI);
 }

@@ -36,5 +36,6 @@
 #override{top:4%;border-top:2px solid #ff9079;color:#ffbaa8;font-variant-numeric:tabular-nums}
 #caption{bottom:8%;font-size:clamp(17px,2vw,25px);max-width:86vw;width:max-content;letter-spacing:.05em}
 #caption:empty{display:none}
+#skipFilm{position:fixed;top:4%;right:4%;z-index:5}
 #lab[open]{animation:arrive .32s ease-out}
 @media(prefers-reduced-motion:reduce){#lab[open]{animation:none}}

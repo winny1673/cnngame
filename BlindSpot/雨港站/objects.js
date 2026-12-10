@@ -9,16 +9,20 @@ function detailMarker(){
   const model=heldObject.children[0];
   spot.fromArray(where);model.localToWorld(spot);
   if(normal.z<.45||!observation.hidden){pin.hidden=hint.hidden=true;return false}
-  markAt(spot,lensCamera,title,false);
+  markAt(spot,lensCamera,title);
   return !hint.hidden;
 }
 function checkDetail(x,y){
   if(!detailMarker())return;
   if(Math.hypot(x-(projected.x+1)*innerWidth/2,y-(1-projected.y)*innerHeight/2)>39)return;
+  revealObjectClue();
+}
+function revealObjectClue(){
   observation.textContent=heldObject.userData.words[1];
   observation.hidden=false;hint.hidden=pin.hidden=true;
 }
 function takeObject(model){
+  playSound(model.userData.pickupSound);
   startDetail();
   keys.clear();drag=null;zoom=1;inspecting=true;
   heldObject=new T.Group();
@@ -51,7 +55,8 @@ function putAway(){
 function display(name,x,y,z,yaw,words,radius){
   const g=new T.Group();g.name=name;g.userData.words=words;
   const [where,title]=name.includes('外套')?[[.369,.02,-.1],'檢查袖口補丁']:name.includes('茶葉')?[[0,0,-.125],'讀背面留言']:[[0,.063,-.049],'查看車票'];
-  Object.assign(g.userData,{where,title});
+  const pickupSound=name.includes('外套')?'coat':name.includes('茶葉')?'jar':'paper';
+  Object.assign(g.userData,{where,title,pickupSound});
   g.position.set(x,groundY+y,z);g.rotation.y=yaw;flat.world.add(g);
   interact(flat,x,groundY+y,z,'拿起'+name,()=>takeObject(g),2.35,radius);
   return g;

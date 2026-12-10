@@ -65,6 +65,7 @@ function inspect(on){
 }
 controls.querySelector('button').onclick=()=>inspect(false);
 hint.onclick=()=>{
+  if(heldObject){if(detailMarker())revealObjectClue();return}
   if(inspecting)return;
   const action=nearby();
   if(action)useSceneAction(action);
@@ -78,6 +79,8 @@ function markAt(world,view,text,ready=true){
   pin.style.left=x+'px';pin.style.top=y+'px';
   hint.style.left=x+'px';hint.style.top=y+'px';
   hint.classList.toggle('ready',ready);
+  hint.disabled=!ready;
+  hint.title=text;
   hint.setAttribute('aria-label',text);
 }
 function updateHint(){
@@ -99,7 +102,8 @@ function updateHint(){
 }
 const movement=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
 addEventListener('keydown',e=>{
-  if(solutions.open||filmActive)return;
+  if(solutions.open)return;
+  if(filmActive){if(e.code==='Escape')finishFall(false);return}
   if(shot&&!lab.open&&!storyBox.open&&!item.open){if(e.code==="Escape")shot.elapsed=1;return}
   if(storyBox.open||opening.hidden===false || lab.open || item.open)return;
   if(e.code==='Tab' && !e.altKey && !e.ctrlKey && !e.metaKey){
@@ -138,6 +142,7 @@ function walk(dt){
   const x=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft');
   const z=held('KeyS','ArrowDown')-held('KeyW','ArrowUp');
   if(!x&&!z)return;
+  const previousX=player.x,previousZ=player.z;
   const step=new T.Vector3(x,0,z).normalize().applyAxisAngle(camera.up,target.x).multiplyScalar(dt*(chasing()?(keys.has('ShiftLeft')||keys.has('ShiftRight')?6.3:4.15):2.95));
   for(const axis of ['x','z']){
     const old=player[axis];
@@ -145,6 +150,7 @@ function walk(dt){
     if(area.blocks.some(box=>player.x>=box.min.x && player.x<=box.max.x &&
       player.z>=box.min.z && player.z<=box.max.z))player[axis]=old;
   }
+  return player.x!==previousX||player.z!==previousZ;
 }
 canvas.onpointerdown=e=>{
   if(shot||filmActive||!opening.hidden)return;
@@ -210,6 +216,7 @@ function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min((now-last)/1000,.05);
   last=now;
+  updateGameSound();
   if(filmActive){playFilm(now);return}
   if(solutions.open)return;
   if(chasing()&&tickOverride(now))return;
@@ -234,7 +241,7 @@ function frame(now){
     drawDistrict();
     return;
   }
-  walk(dt);
+  updateFootsteps(walk(dt));
   camera.position.copy(player);
   camera.rotation.set(target.y,target.x,0,'YXZ');
   camera.updateMatrixWorld();

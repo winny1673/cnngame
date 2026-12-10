@@ -95,6 +95,16 @@ function showResult(result){
   const [train,valid]=result.history[result.best-1];
   metrics.textContent=(result.run?'Run '+result.run+' ｜ ':'')+'綠線 訓練 '+percent(train)+'　橘線 驗證 '+percent(valid)+'　測試 '+percent(result.test)+' ｜ 停止 '+result.stop+' 輪，採用第 '+result.best+' 輪';
 }
+const skipDecode=lab.querySelector('#skipDecode');
+function savedDecode(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('blindspot.decode.'+activeCase));
+    if(saved?.model===cases[activeCase][1]){
+      const result=replayResult(saved);
+      if(result?.correct)return result;
+    }
+  }catch{}
+}
 function finished(result){
   showResult(result);
   if(!result){
@@ -118,6 +128,9 @@ function finished(result){
   if(result.correct){
     if(!records[activeCase].done)pendingScene=activeCase;
     records[activeCase].done=true;
+    try{localStorage.setItem('blindspot.decode.'+activeCase,JSON.stringify(result.config))}catch{}
+    skipDecode.hidden=false;
+    skipDecode.textContent='跳過結果畫面';
     if(activeCase==='door'){
       solved=true;
       drawPhone();
@@ -144,7 +157,7 @@ function finished(result){
 function resetPlayback(){
   cancelAnimationFrame(playback);
   playback=0;
-  fields.disabled=run.disabled=false;
+  fields.disabled=run.disabled=skipDecode.disabled=false;
   const badge=lab.querySelector('#subject button');if(badge)badge.disabled=false;
   code.hidden=true;
   run.textContent='開始分析';
@@ -153,6 +166,10 @@ function openLab(key='door'){
   keys.clear();
   drag=null;
   activeCase=key;
+  const canSkip=records[key]?.done||savedDecode();
+  skipDecode.hidden=!canSkip;
+  skipDecode.disabled=false;
+  skipDecode.textContent=records[key]?.done?'跳過結果畫面':'跳過已解碼圖片';
   lab.querySelector('#scoreLabel').textContent=cases[key][1]==='SVHN'?'綜合分數':'信心分數';
   const [name,model,,,next]=cases[key];
   const rec=records[key]??={config:{...defaults,model},previous:null,misses:0};
@@ -175,6 +192,16 @@ function openLab(key='door'){
   lab.scrollTop=0;
 }
 lab.querySelector('#leave').onclick=()=>lab.close();
+skipDecode.onclick=()=>{
+  if(!records[activeCase].done){
+    const result=savedDecode();
+    if(!result)return;
+    config={...result.config};
+    records[activeCase].config=config;
+    finished(result);
+  }
+  lab.close();
+};
 lab.onclose=()=>{
   Object.assign(records[activeCase],{previous,misses});
   if(inspecting&&!heldObject)drawPhone();
@@ -195,7 +222,7 @@ run.onclick=()=>{
   if(playback)return;
   const c={...config};
   const result=c.model===cases[activeCase][1]?replayResult(c):null;
-  fields.disabled=run.disabled=true;
+  fields.disabled=run.disabled=skipDecode.disabled=true;
   const badge=lab.querySelector('#subject button');if(badge)badge.disabled=true;
   code.hidden=false;
   compare.textContent='';

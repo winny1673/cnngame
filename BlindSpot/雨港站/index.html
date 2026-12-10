@@ -31,17 +31,17 @@ dialog h2{margin:0 0 18px;font-size:21px}
 <link rel="stylesheet" href="opening.css">
 <canvas aria-label="雨港站，拖曳環視，雙擊回正"></canvas>
 <footer><strong>雨港站</strong><span>WASD／方向鍵　拖曳環視　P 手機</span><button>暫停雨景</button></footer>
-<div id="override" hidden></div><div id="caption" hidden></div>
+<div id="override" hidden></div><div id="caption" hidden></div><button id="skipFilm" hidden>跳過動畫　Esc</button>
 <dialog id="solutions"><button id="backList">返回手機　Esc</button><h2></h2><p>依正確預測的信心排序，點一列載入設定。</p><div id="rows"></div></dialog>
 <dialog id="item"><button>返回　Esc</button><h2></h2><p></p></dialog>
-<div id="hint" role="button" hidden></div>
+<button id="hint" type="button" hidden></button>
 <div id="pin" hidden>◇</div>
 <button id="pocket" hidden>手機　P</button>
 <section id="controls" hidden><button>收起手機　Esc</button><b id="heldTitle">現場物件　／　手機</b><small>拖曳旋轉　雙指捲動縮放　雙擊回正</small></section>
 <aside id="observation" hidden></aside>
 <button id="dialogue" hidden><b></b><div></div><small>繼續　▸</small></button>
 <dialog id="lab" aria-label="影像鑑識">
-  <header><i>⌗</i> <span id="subject">影像鑑識</span> <em>Colab 實測</em><button id="leave">←　返回手機</button></header>
+  <header><i>⌗</i> <span id="subject">影像鑑識</span> <em>Colab 實測</em><button id="skipDecode" hidden>跳過解碼</button><button id="leave">←　返回手機</button></header>
   <main>
     <section class="evidence">
       <div id="visual"><img alt="雨港公寓門牌"><pre hidden></pre></div>
@@ -74,6 +74,7 @@ dialog h2{margin:0 0 18px;font-size:21px}
 <script src="../three.js"></script>
 <script src="district.asset.js"></script>
 <script src="scene.js"></script>
+<script src="sound.js"></script>
 <script src="phone.asset.js"></script>
 <script src="pavement.asset.js"></script>
 <script src="district.js"></script>

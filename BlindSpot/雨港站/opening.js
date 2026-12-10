@@ -7,24 +7,13 @@ const openingLines=[
 ];
 let openingStep=-1,introStart=0,introDuration=2600;
 let lineTimer;
-let ringTimer;
 footer.hidden=true;
 hint.hidden=pin.hidden=true;
 function stopRinging(){
-  clearInterval(ringTimer);
-  ringTimer=null;
+  stationRinging=false;
+  stopSoundLoop('phone');
 }
-function startRinging(){
-  if(ringTimer)return;
-  function ring(){
-    if(document.hidden || area!==outside || inspecting || item.open)return;
-    tone(660,.34);
-    tone(880,.4,.22);
-    tone(660,.3,.48);
-  }
-  ring();
-  ringTimer=setInterval(ring,2700);
-}
+function startRinging(){stationRinging=true}
 function finishOpening(){
   clearTimeout(lineTimer);
   if(opening.classList.contains('leaving'))return;
@@ -50,6 +39,7 @@ function advanceOpening(){
   lineTimer=setTimeout(advanceOpening,3600);
 }
 document.querySelector('#begin').onclick=()=>{
+  startGameSound();
   if(window.AudioContext){
     audioCtx??=new AudioContext();
     audioCtx.resume().catch(()=>{});

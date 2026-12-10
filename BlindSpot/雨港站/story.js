@@ -18,13 +18,16 @@ function panel(name,body,choices,showFeed=false){
   if(!storyBox.open)storyBox.showModal();
   buttons.firstElementChild?.focus({preventScroll:true});
 }
-function say(script,done=()=>{},i=0){
+function say(script,done=()=>{},i=0,skipLabel=''){
   const [name,body]=script[i];
-  if(script[i].ring){tone(720,.35);tone(820,.38,.4)}
-  panel(name,body,[[i===script.length-1?'繼續':'下一句　▸',()=>{
-    if(i+1<script.length)say(script,done,i+1);
-    else{storyBox.close();done()}
-  }]]);
+  if(script[i].ring)playSound('landline');
+  const finish=()=>{storyBox.close();done()};
+  const choices=[[i===script.length-1?'繼續':'下一句　▸',()=>{
+    if(i+1<script.length)say(script,done,i+1,skipLabel);
+    else finish();
+  }]];
+  if(skipLabel&&i<script.length-1)choices.push([skipLabel,finish]);
+  panel(name,body,choices);
 }
 storyBox.oncancel=e=>{
   if(phoneDisabled&&inspecting&&!heldObject){e.preventDefault();storyBox.close();inspect(false);return}
@@ -34,6 +37,7 @@ storyBox.oncancel=e=>{
 };
 const teaTable=lobby.actions.find(action=>action.text.includes('白瓷杯'));
 function useCup(){
+  playSound('cup');
   if(!records.cup?.done)return inspectCup();
   if(!records.cup.read)return afterEvidence('cup');
   panel('白瓷杯下的登記單','21:46　沈硯　進入 307\n22:31　沈硯　離開',[
@@ -42,6 +46,7 @@ function useCup(){
   ]);
 }
 function useLandline(){
+  playSound('landline');
   if(endingPath==='keep')return reportCall();
   if(endingPath==='dial')return inspect(true);
   if(!records.telephone?.done)return openLab('telephone');
@@ -69,7 +74,7 @@ function afterEvidence(k){
     records[k].read=true;
     if(k==='cup')teaTable.text='查看登記單';
     if(k==='telephone')publicPhone.text='查看紅電話留言';
-  });
+  },0,k==='telephone'?'跳過留言':'跳過證物對話');
 }
 // Capture the actual living room from a fixed security camera. Actors exist only in the recording.
 const securityCam=new T.PerspectiveCamera(56,900/504,.05,18);
@@ -144,7 +149,9 @@ function tape(i){
     identityKnown=true;
     tone(660,.24);tone(880,.26,.28);
   }
-  panel(...frames[i],[[i===4?'查看手機來電':'繼續　▸',()=>i===4?ringBack():tape(i+1)]],true);
+  const choices=[[i===4?'查看手機來電':'繼續　▸',()=>i===4?ringBack():tape(i+1)]];
+  if(i<4)choices.push(['跳到身分比對',()=>tape(4)]);
+  panel(...frames[i],choices,true);
 }
 function chooseEnding(){
   const missing=Object.keys(cases).find(k=>!records[k]?.done);

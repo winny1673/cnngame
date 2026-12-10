@@ -1,7 +1,8 @@
 const warningBox=document.querySelector('#override');
 const subtitle=document.querySelector('#caption');
-const dispatchVoice=new Audio('dispatch.wav');
-let deadline=0,filmActive=false,filmStart=0,filmScene,voicePlayed=false;
+const skipFilm=document.querySelector('#skipFilm');
+skipFilm.onclick=()=>finishFall(false);
+let deadline=0,filmActive=false,filmStart=0,filmScene;
 const chasing=()=>endingPath==='keep'&&deadline>0;
 function startOverride(){
   inspect(false);
@@ -41,7 +42,7 @@ function startFall(){
   filmScene=buildFallScene();
   filmStart=performance.now();filmActive=true;
   hint.hidden=pin.hidden=footer.hidden=pocket.hidden=true;
-  subtitle.hidden=false;
+  subtitle.hidden=skipFilm.hidden=false;
 }
 function buildFallScene(){
   const world=new T.Scene();
@@ -140,23 +141,16 @@ function playFilm(now){
     t<6.2?'有人從背後推了我。我抓住了窗沿。':
     t<8.1?'我回過頭。窗裡站著另一個我。':
     t<9.85?'他掰斷了我的手。':t<10.35?'':'林沅：「再拿一個仿生人出來。」';
-  if(t>=8.1&&!filmScene.snapped){filmScene.snapped=true;tone(109,.09);tone(68,.2,.06)}
-  if(t>=10.35&&!voicePlayed){
-    voicePlayed=true;
-    dispatchVoice.play().catch(()=>{
-      if('speechSynthesis' in window){
-        const line=new SpeechSynthesisUtterance('再拿一個仿生人出來。');line.lang='zh-TW';speechSynthesis.speak(line);
-      }
-    });
-  }
-  if(t>13.5){
-    filmActive=false;subtitle.hidden=true;
-    try{sessionStorage.setItem('blindspot.missed',String(missedCalls+1))}catch{}
-    finishCase('第'+(missedCalls+1)+'通未接來電');
-    const restart=document.querySelector('#responses button');
-    restart.textContent='回到封面';
-    setTimeout(()=>location.reload(),2400);
-  }
+  if(t>=8.1&&!filmScene.snapped){filmScene.snapped=true;playSound('scare')}
+  if(t>13.5)finishFall(true);
+}
+function finishFall(autoRestart){
+  if(!filmActive)return;
+  filmActive=false;subtitle.hidden=skipFilm.hidden=true;
+  try{sessionStorage.setItem('blindspot.missed',String(missedCalls+1))}catch{}
+  finishCase('第'+(missedCalls+1)+'通未接來電');
+  document.querySelector('#responses button').textContent='回到封面';
+  if(autoRestart)setTimeout(()=>location.reload(),2400);
 }
 
 function allowedAction(action){
