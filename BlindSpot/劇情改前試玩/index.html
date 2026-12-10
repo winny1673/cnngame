@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲點 ｜ 雨港站</title>
+<style>
+body{margin:0;background:#061014;color:#fff;font:14px "PingFang TC",sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+footer{position:fixed;inset:auto 0 0;padding:50px 4vw 3.5vh;background:linear-gradient(transparent,#020609aa);display:flex;align-items:center;gap:18px;pointer-events:none;transition:opacity .6s}
+strong{font-size:20px;letter-spacing:.2em} span{opacity:.8;letter-spacing:.09em}
+button{margin-left:auto;border:1px solid #ffffff55;border-radius:4px;color:inherit;background:#07151899;padding:8px 14px;cursor:pointer;pointer-events:auto}
+footer.hide{opacity:0}footer.hide button{pointer-events:none}
+@media(max-width:600px){footer{gap:8px}strong{font-size:16px}span{font-size:11px}}
+
+#hint{position:fixed;bottom:13%;left:50%;transform:translateX(-50%);padding:10px 16px;background:#06131de0;border-radius:6px;white-space:nowrap;pointer-events:none}
+#hint.ready{cursor:pointer;pointer-events:auto;border:1px solid #93c6c5}
+#controls{position:fixed;inset:5% 5% auto;line-height:2}
+#controls button{float:right}
+#controls small{display:block;color:#b2ced5}
+#pin{position:fixed;transform:translate(-50%,-125%);pointer-events:none;color:white;text-shadow:0 1px 5px black;font-size:22px}
+[hidden]{display:none!important}
+dialog{color:#eaf6f6;background:#0a1c24;border:1px solid #53737b;border-radius:8px;width:min(460px,80vw);padding:24px}
+dialog::backdrop{background:#01090dbb}
+dialog button{float:right}
+dialog img{width:100%;filter:blur(9px);margin:12px 0}
+dialog h2{margin:0 0 18px;font-size:21px}
+#mission{position:fixed;left:4vw;top:4vh;background:#061419ed;border-left:2px solid #89e9d3;padding:11px 17px;letter-spacing:.06em;pointer-events:none;max-width:78vw}
+#controls:not([hidden])~#mission{top:16vh}
+#notes{white-space:pre-line;line-height:1.8;color:#a8e6dc}
+
+</style>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="opening.css">
+<canvas aria-label="雨港站，拖曳環視，雙擊回正"></canvas>
+<footer><strong>雨港站</strong><span>WASD／方向鍵移動　拖曳環視　P 手機　Tab 手機案件簿</span><button>暫停雨景</button></footer>
+<dialog id="item"><button>返回　Esc</button><h2></h2><p></p></dialog>
+<div id="hint" hidden></div>
+<div id="pin" hidden>◇</div>
+<button id="pocket" hidden>手機　P</button>
+<section id="controls" hidden><button>收起手機　Esc</button><b id="heldTitle">現場物件　／　手機</b><small>拖曳旋轉　雙指捲動縮放　雙擊回正</small></section>
+<div id="mission" hidden></div><aside id="observation" hidden></aside>
+<button id="dialogue" hidden><b></b><div></div><small>繼續　▸</small></button>
+<dialog id="lab" aria-label="影像鑑識">
+  <header><i>⌗</i> <span id="subject">影像鑑識</span> <em>Colab 實測</em><button id="leave">←　返回手機</button></header>
+  <main>
+    <section class="evidence">
+      <div id="visual"><img alt="雨港公寓門牌"><pre hidden></pre></div>
+      <div id="outcome" aria-live="polite">預測結果 <b>—</b> <span id="scoreLabel">信心分數</span> <b>—</b></div>
+      <div id="digits" hidden></div>
+      <div class="graphs"><section>Accuracy　準確率<canvas></canvas></section><section>Loss　損失<canvas></canvas></section></div>
+      <div id="metrics">綠線　訓練　　橘線　驗證</div>
+    </section>
+    <section class="params">
+      <h2>模型參數</h2><fieldset></fieldset>
+      <div id="advice"></div>
+      <div id="compare"></div>
+      <button id="run">開始分析</button>
+    </section>
+  </main>
+</dialog>
+<section id="opening" aria-label="遊戲簡介">
+  <div id="titlePage">
+    <h1>盲點<small>BLIND SPOT</small></h1>
+    <h2>第十八通電話</h2>
+    <p>末班車剛離站。我的手機落在長椅上，<br>同一個號碼，打了十七次。</p>
+    <button id="begin">開始調查　→</button>
+    <div>第一人稱推理　／　約 5 分鐘</div>
+  </div>
+  <div id="prologue" hidden>
+    <button id="skip">跳過開場　Esc</button>
+    <button id="thought"><b>我</b><span aria-live="polite"></span><small>繼續　▸</small></button>
+  </div>
+</section>
+<script src="../three.js"></script>
+<script src="district.asset.js"></script>
+<script src="scene.js"></script>
+<script src="phone.asset.js"></script>
+<script src="pavement.asset.js"></script>
+<script src="district.js"></script>
+<script src="cinematics.js"></script>
+<script src="station.js"></script>
+<script src="handset.js"></script>
+<script src="interior.asset.js"></script>
+<script src="finishes.js"></script>
+<script src="apartment.js"></script>
+<script src="opening.js"></script>
+<script src="evidence.asset.js"></script>
+<script src="investigation.js"></script>
+<dialog id="storyBox" aria-labelledby="speaker">
+  <div id="feed" hidden><canvas width="900" height="504"></canvas><span></span></div>
+  <div id="speech"><b id="speaker"></b><p></p><div id="responses"></div></div>
+</dialog>
+<link rel="stylesheet" href="story.css">
+<script src="props.js"></script>
+<script src="objects.js"></script>
+<script src="story.js"></script>
+<script src="cifar.asset.js"></script>
+<script src="svhn.asset.js"></script>
+<script src="replay.js"></script>
+<script src="lab.js"></script>
+</html>

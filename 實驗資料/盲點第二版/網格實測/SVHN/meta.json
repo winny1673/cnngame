@@ -1,0 +1,41 @@
+{
+  "dataset": "SVHN",
+  "names": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "targets": [
+    "3",
+    "0",
+    "7",
+    "0",
+    "1",
+    "7"
+  ],
+  "files": [
+    "door_1.png",
+    "door_2.png",
+    "door_3.png",
+    "id_1.png",
+    "id_2.png",
+    "id_3.png"
+  ],
+  "hashes": [
+    "dcf3cca44d3e17eca2669fa3ee259607d88dbebf2497449eeb8cad21871828a5",
+    "2506e5cec663a7717cbcbbc017b73140e865b57281ba9352bac99108047887ce",
+    "5e370076f6d1ebce24bc26918c8720e0873e241a546196c3b15f215cf3511282",
+    "49b20c64ae0d1a005959b5ed65eb8104d1f189e18e19d73c565fffae173b60bd",
+    "6ad4a06bd0ec14bd6a8574f8b0a44c063b8bcd2c09063727330ca94e052c2ea7",
+    "6595ad6bd607e735a72d1d1ea3b96a333633e471c59222fa65f24f4a61bfc126"
+  ],
+  "tensorflow": "2.20.0",
+  "seed": 42
+}

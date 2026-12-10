@@ -1,0 +1,24 @@
+#storyBox{position:fixed;inset:auto 0 5%;margin:0 auto;width:min(790px,86vw);max-height:90dvh;border:0;padding:0;background:transparent;overflow:auto}
+#storyBox::backdrop{background:linear-gradient(transparent 30%,#01070a88)}
+#storyBox:has(#feed:not([hidden]))::backdrop{background:#020809dc}
+#speech{padding:19px 26px;background:#061519f7;border:1px solid #426465;border-left:3px solid #8ee2cf}
+#speaker{color:#9ce5d4;letter-spacing:.13em}
+#speech p{white-space:pre-line;line-height:1.65;font-size:clamp(16px,1.4vw,21px);margin:10px 0}
+#responses{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#responses button{margin:0;float:none;font:inherit;color:#c8f5eb}
+#responses button:hover,#responses button:focus-visible{background:#20433f}
+#feed{position:relative;background:black;border:7px solid #142024}
+#feed canvas{width:100%;max-height:54dvh;object-fit:contain;cursor:default}
+#feed span{position:absolute;top:6%;left:5%;font:14px monospace;color:#e1ffec;text-shadow:1px 1px black}
+#storyBox.end{inset:0;margin:auto;text-align:center}
+#storyBox.end::backdrop{background:black}
+#storyBox.end #speech{background:black;border:0}
+#storyBox.end p{font-size:32px;letter-spacing:.18em}
+#storyBox.end #responses{justify-content:center}
+#storyBox.fading::backdrop{background:black;animation:eyes 1.65s both}
+@keyframes eyes{from{opacity:0}to{opacity:1}}
+#observation{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);width:min(76vw,670px);background:#061519ee;border-left:3px solid #8ee2cf;line-height:1.7;padding:14px 22px;pointer-events:none;font-size:17px}
+#observation:before{content:"我";color:#91e8da;margin-right:18px}
+#pocket{position:fixed;right:4vw;top:4vh;z-index:3;background:#061519ed;border-color:#66948e;color:#c6f3eb} #mission{max-width:60vw}
+#hint{bottom:auto;transform:translate(-50%,-50%);padding:6px 11px;font-size:13px;border-radius:3px;box-shadow:0 2px 10px #0006}
+#pin{transform:translate(-50%,-50%);color:#baffee;text-shadow:0 0 4px #000,0 0 9px #032d2b;font-size:24px}

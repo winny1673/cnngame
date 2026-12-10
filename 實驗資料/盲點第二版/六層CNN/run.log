@@ -1,0 +1,25 @@
+TensorFlow 2.20.0 [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+params 2223396
+Epoch 1/60
+2026-12-07 16:49:47.472254: W external/local_xla/xla/tsl/platform/profile_utils/cpu_utils.cc:145] Failed to get CPU frequency: 0 Hz
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796633387.485010  701886 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+W0000 00:00:1796633388.244741  701886 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+W0000 00:00:1796633388.260965  701886 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+10 batches 4.71 seconds
+100 batches 37.8 seconds
+200 batches 75.91 seconds
+300 batches 115.32 seconds
+W0000 00:00:1796633523.596227  701886 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+Epoch 1 elapsed 141 [('telephone', 'possum', 0.00232, 64), ('cup', 'porcupine', 0.00338, 53)]
+352/352 - 141s - 401ms/step - accuracy: 0.1123 - loss: 3.8664 - val_accuracy: 0.0772 - val_loss: 4.1885 - learning_rate: 0.0010
+Epoch 2/60
+10 batches 145.74 seconds
+100 batches 187.66 seconds
+200 batches 233.56 seconds
+300 batches 280.63 seconds
+Epoch 2 elapsed 310 [('telephone', 'bus', 0.00812, 22), ('cup', 'television', 0.01352, 22)]
+352/352 - 169s - 480ms/step - accuracy: 0.2116 - loss: 3.2298 - val_accuracy: 0.2590 - val_loss: 3.0068 - learning_rate: 0.0010
+Epoch 3/60
+10 batches 315.83 seconds
+100 batches 355.07 seconds

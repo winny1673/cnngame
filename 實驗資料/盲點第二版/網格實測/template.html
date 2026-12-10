@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盲點｜四張證物的參數實測</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0e8;color:#173539;font:16px/1.65 "PingFang TC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1220px;margin:auto;padding:4vw 4vw 64px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(25px,4vw,44px);letter-spacing:-1px}header{border-bottom:2px solid;padding-bottom:16px;margin-bottom:24px}#photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}button,select{cursor:pointer;font:inherit;color:inherit;padding:7px 12px;background:transparent;border:1px solid #a5b1aa;border-radius:5px}button.selected{background:#133d41;color:white;border-color:#133d41}button.photo{display:flex;align-items:center;gap:14px;text-align:left}img{width:35%;border-radius:3px}small{display:block;font-size:13px}section{margin:25px 0}#filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}label{font-size:14px}select{margin-left:6px;background:#fff}#result{padding:22px;background:#dbe8df;border-left:5px solid #22645b}#result b{font-size:21px}#summary{margin:14px 0 6px}details{padding:12px 0}summary{cursor:pointer}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;background:#fff;font-size:14px}td,th{padding:10px 12px;border-bottom:1px solid #d4dcd6}th{background:#183c3f;color:white;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tr:hover{background:#f5f3e6}.ok{color:#066944;font-weight:700}.miss{color:#974224}.scroll{max-height:61vh;overflow:auto}#fine{font-size:14px;color:#426366} @media(max-width:850px){#photos{grid-template-columns:1fr 1fr}button.photo{gap:7px;padding:6px}small{font-size:12px}}
+</style>
+<main><header><h1>盲點　證物辨識實測</h1>每張照片測 189 組設定。點選證物，比較同一張照片在不同參數下的預測。</header>
+<details open style="margin:0 0 24px"><summary><b>補充實驗　同一組設定，改變輪數後會認出什麼？</b></summary>
+<p>在原本 10,000 張之外，從 CIFAR-100 訓練資料再取 768 張杯子和電話。兩類的訓練權重都是 3，其他 98 類都是 1。逐張、逐色彩通道標準化，訓練時隨機左右翻轉。驗證和證物採用 γ = 0.35 校正後標準化。固定批次 64、學習率 0.001、Dropout 50%。</p>
+<div class="scroll"><table><thead><tr><th>輪數<th>杯子首選<th>杯子分數<th>電話首選<th>電話分數<th>驗證準確率</thead><tbody id="extra"></tbody></table></div>
+<p>第 10 輪在兩張照片都猜對。以同一前處理檢查 2,000 張驗證圖，預測杯子 133 次、正確 12 次，預測電話 440 次、正確 10 次。這組適合示範模型對個別證物的反應，誤判率偏高。</p>
+<p>若分開選取，補樣測試中杯子最高 14.92%（10 輪、Dropout 20%），電話最高 20.55%（15 輪、Dropout 50%）。兩組批次 64、學習率 0.001、兩類權重 5、γ = 0.5。這些額外變因會影響兩組分數。</p></details>
+<h2>原始網格　選擇照片查看 189 組設定</h2><div id="photos"></div>
+<section id="result"></section>
+<div id="filters"></div>
+<div id="summary"></div>
+<div class="scroll"><table><thead><tr><th>模型首選<th>正解分數<th>輪數上限<th>批次大小<th>學習率<th>Dropout<th>耐心值<th>跑到第幾輪<th>採用權重輪次<th>驗證準確率</tr></thead><tbody id="rows"></tbody></table></div>
+<section id="fine"><b>怎麼讀這份結果</b><p>勾選「只看答對」可以找出能解鎖的設定。正解分數是模型給目標類別的 softmax 分數。門牌和識別證採三個正確數字分數的幾何平均，三個首選都相符才算命中。驗證準確率則來自另外 2,000 張驗證照片。</p>
+<p>每個資料集從訓練資料抽取 10,000 張學習，另留 2,000 張驗證，固定種子 42。模型讀取第二版清晰圖，數字先逐字裁切。四張證物用於選參數，最佳分數僅描述這次照片。每個模型訓練 36 條共用歷程，各 15 輪。無正則化與 Dropout 取指定輪次，Early Stopping 監看驗證損失，採停止前損失最低的權重。多組設定可能取得同一份權重。</p></section></main>
+<script>
+const data=/*DATA*/,pictures=/*PICS*/,names={telephone:'紅色電話',cup:'玻璃杯',door:'門牌 307',id:'識別證 017'}
+let current='telephone'
+const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(3)+'%',choices={method:['方式','無','Dropout','Early Stopping'],epochs:['輪數',5,10,15],batch_size:['批次',32,64,128],learning_rate:['學習率',0.01,0.001,0.0001]}
+const extra=/*EXTRA*/
+el('extra').innerHTML=extra.map(r=>'<tr><td>'+r.epochs+r.evidence.map(a=>'<td class="'+(a.top5[0].label===a.truth?'ok':'miss')+'">'+a.top5[0].label+'<td>'+pct(a.target_score)).join('')+'<td>'+pct(r.val_accuracy)).join('')
+el('filters').innerHTML=Object.entries(choices).map(([key,[title,...items]])=>'<label>'+title+'<select id="'+key+'"><option value="">全部</option>'+items.map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<label><input id="only" type="checkbox"> 只看答對</label><button id="reset">重設</button>'
+el('filters').onchange=draw
+function reset(){document.querySelectorAll('select').forEach(x=>x.value='');el('only').checked=false;draw()}
+el('reset').onclick=reset
+function draw(){
+ el('photos').replaceChildren()
+ for(let [key,name] of Object.entries(names)){
+ let list=data.filter(x=>x.photo===key),b=document.createElement('button')
+ b.className='photo '+(key===current?'selected':'')
+ b.innerHTML='<img alt="" src="'+pictures[key]+'"><span><b>'+name+'</b><small>答對 '+list.filter(x=>x.correct).length+' / '+list.length+'</small></span>'
+ b.onclick=()=>{current=key;reset()};el('photos').append(b)}
+ let all=data.filter(x=>x.photo===current&&Object.keys(choices).every(k=>!el(k).value||String(x[k])===el(k).value)).sort((a,b)=>b.target_score-a.target_score)
+ let hits=all.filter(x=>x.correct),list=el('only').checked?hits:all,r=hits[0]||all[0]
+ el('result').innerHTML=r?'<b>'+(hits.length?'答對組合中最高分':'正解分數最高的一組仍猜錯')+'　'+r.prediction+'　</b> '+r.target+' 的分數 '+pct(r.target_score)+'<br>'+r.dataset+'　 ·　'+r.epochs+' 輪上限　 ·　批次 '+r.batch_size+'　 ·　學習率 '+r.learning_rate+'　 ·　'+(r.patience?'提前停止，耐心 '+r.patience+' 輪':r.dropout_rate?'Dropout '+r.dropout_rate*100+'%':'無'):'此條件沒有紀錄'
+ el('summary').textContent='共 '+all.length+' 組，答對 '+hits.length+' 組。依正解分數由高到低排列。'
+ el('rows').innerHTML=list.map(x=>'<tr><td class="'+(x.correct?'ok':'miss')+'">'+(x.correct?'✓ ':'× ')+x.prediction+'<td title="'+x.per_digit+'">'+pct(x.target_score)+'<td>'+x.epochs+'<td>'+x.batch_size+'<td>'+x.learning_rate+'<td>'+(x.dropout_rate?x.dropout_rate*100+'%':'—')+'<td>'+(x.patience||'—')+'<td>'+x.actual_epochs+'<td>'+x.weights_epoch+'<td>'+pct(x.val_accuracy)+'</tr>').join('')
+}
+draw()
+</script></html>

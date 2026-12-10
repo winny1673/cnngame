@@ -1,0 +1,40 @@
+TensorFlow 2.20.0 SVHN sha256 435e94d69a87fde4fd4d7f3dd208dfc32cb6ae8af2240d066de1df7508d083b8
+開始 SVHN_E5_B64_LR0.001_DO0
+Epoch 1/5
+2026-12-06 20:40:12.153719: W external/local_xla/xla/tsl/platform/profile_utils/cpu_utils.cc:145] Failed to get CPU frequency: 0 Hz
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796560812.155893  530572 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 2s - 16ms/step - acc: 0.2345 - loss: 2.1443 - val_acc: 0.4365 - val_loss: 1.7289
+Epoch 2/5
+157/157 - 2s - 14ms/step - acc: 0.6517 - loss: 1.1203 - val_acc: 0.7425 - val_loss: 0.8728
+Epoch 3/5
+157/157 - 2s - 15ms/step - acc: 0.7868 - loss: 0.7303 - val_acc: 0.7770 - val_loss: 0.7430
+Epoch 4/5
+157/157 - 3s - 20ms/step - acc: 0.8255 - loss: 0.6114 - val_acc: 0.8085 - val_loss: 0.6675
+Epoch 5/5
+W0000 00:00:1796560825.233243  530572 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 3s - 21ms/step - acc: 0.8442 - loss: 0.5404 - val_acc: 0.8195 - val_loss: 0.6262
+door_1.png 3 -> {'label': '3', 'score': 0.9889941215515137}
+door_2.png 0 -> {'label': '0', 'score': 0.9996636509895325}
+door_3.png 7 -> {'label': '7', 'score': 0.9999098181724548}
+id_1.png 0 -> {'label': '0', 'score': 0.9997761845588684}
+id_2.png 1 -> {'label': '7', 'score': 0.8032012581825256}
+id_3.png 7 -> {'label': '7', 'score': 1.0}
+開始 SVHN_E5_B64_LR0.001_DO20
+Epoch 1/5
+157/157 - 4s - 28ms/step - acc: 0.2373 - loss: 2.1447 - val_acc: 0.4695 - val_loss: 1.7172
+Epoch 2/5
+157/157 - 4s - 24ms/step - acc: 0.5862 - loss: 1.2904 - val_acc: 0.7175 - val_loss: 0.9761
+Epoch 3/5
+157/157 - 4s - 24ms/step - acc: 0.7211 - loss: 0.8935 - val_acc: 0.7785 - val_loss: 0.7628
+Epoch 4/5
+W0000 00:00:1796560840.978451  530572 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 4s - 23ms/step - acc: 0.7766 - loss: 0.7346 - val_acc: 0.8145 - val_loss: 0.6488
+Epoch 5/5
+157/157 - 4s - 23ms/step - acc: 0.8042 - loss: 0.6454 - val_acc: 0.8185 - val_loss: 0.6128
+door_1.png 3 -> {'label': '3', 'score': 0.9913148283958435}
+door_2.png 0 -> {'label': '0', 'score': 0.9998914003372192}
+door_3.png 7 -> {'label': '7', 'score': 0.9998247623443604}
+id_1.png 0 -> {'label': '0', 'score': 0.9998167753219604}
+id_2.png 1 -> {'label': '1', 'score': 0.5031500458717346}
+id_3.png 7 -> {'label': '7', 'score': 0.9999997615814209}

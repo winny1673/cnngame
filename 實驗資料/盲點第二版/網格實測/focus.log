@@ -1,0 +1,110 @@
+W5_DO30
+Epoch 1/15
+2026-12-07 09:12:55.302780: W external/local_xla/xla/tsl/platform/profile_utils/cpu_utils.cc:145] Failed to get CPU frequency: 0 Hz
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796605975.304630  639798 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 7s - 44ms/step - acc: 0.0214 - loss: 4.8019 - val_acc: 0.0295 - val_loss: 4.3708
+Epoch 2/15
+157/157 - 6s - 37ms/step - acc: 0.0515 - loss: 4.4146 - val_acc: 0.0640 - val_loss: 4.0708
+Epoch 3/15
+157/157 - 6s - 35ms/step - acc: 0.0905 - loss: 4.1032 - val_acc: 0.1305 - val_loss: 3.7596
+Epoch 4/15
+W0000 00:00:1796605999.615462  639798 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 6s - 38ms/step - acc: 0.1287 - loss: 3.8545 - val_acc: 0.1615 - val_loss: 3.5907
+Epoch 5/15
+prediction [('ray', 0.01886269450187683), ('rose', 0.012711731716990471)]
+157/157 - 7s - 41ms/step - acc: 0.1618 - loss: 3.6233 - val_acc: 0.1830 - val_loss: 3.4948
+Epoch 6/15
+157/157 - 6s - 39ms/step - acc: 0.1841 - loss: 3.4687 - val_acc: 0.2030 - val_loss: 3.3972
+Epoch 7/15
+157/157 - 6s - 39ms/step - acc: 0.2056 - loss: 3.3224 - val_acc: 0.2075 - val_loss: 3.3334
+Epoch 8/15
+157/157 - 6s - 40ms/step - acc: 0.2277 - loss: 3.1925 - val_acc: 0.2140 - val_loss: 3.2880
+Epoch 9/15
+157/157 - 6s - 40ms/step - acc: 0.2512 - loss: 3.0490 - val_acc: 0.2345 - val_loss: 3.2335
+Epoch 10/15
+prediction [('streetcar', 0.0026583541184663773), ('cra', 0.013485773466527462)]
+157/157 - 6s - 41ms/step - acc: 0.2794 - loss: 2.9053 - val_acc: 0.2305 - val_loss: 3.2766
+Epoch 11/15
+157/157 - 6s - 39ms/step - acc: 0.3011 - loss: 2.7928 - val_acc: 0.2325 - val_loss: 3.1953
+Epoch 12/15
+157/157 - 6s - 39ms/step - acc: 0.3222 - loss: 2.6973 - val_acc: 0.2370 - val_loss: 3.2087
+Epoch 13/15
+157/157 - 6s - 39ms/step - acc: 0.3353 - loss: 2.5830 - val_acc: 0.2285 - val_loss: 3.2551
+Epoch 14/15
+157/157 - 6s - 40ms/step - acc: 0.3537 - loss: 2.4871 - val_acc: 0.2405 - val_loss: 3.2045
+Epoch 15/15
+prediction [('ray', 0.002169502666220069), ('streetcar', 0.024293044582009315)]
+157/157 - 6s - 41ms/step - acc: 0.3725 - loss: 2.4016 - val_acc: 0.2470 - val_loss: 3.2274
+W10_DO20
+Epoch 1/15
+W0000 00:00:1796606069.665617  639798 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 7s - 45ms/step - acc: 0.0152 - loss: 5.1355 - val_acc: 0.0100 - val_loss: 4.5429
+Epoch 2/15
+157/157 - 6s - 36ms/step - acc: 0.0395 - loss: 4.6872 - val_acc: 0.0550 - val_loss: 4.1957
+Epoch 3/15
+157/157 - 11s - 69ms/step - acc: 0.0776 - loss: 4.2984 - val_acc: 0.1035 - val_loss: 3.8988
+Epoch 4/15
+157/157 - 6s - 39ms/step - acc: 0.1136 - loss: 4.0078 - val_acc: 0.1520 - val_loss: 3.6841
+Epoch 5/15
+prediction [('ray', 0.022048477083444595), ('rose', 0.01664351485669613)]
+157/157 - 10s - 67ms/step - acc: 0.1536 - loss: 3.7473 - val_acc: 0.1820 - val_loss: 3.5370
+Epoch 6/15
+157/157 - 6s - 39ms/step - acc: 0.1787 - loss: 3.5640 - val_acc: 0.1990 - val_loss: 3.4475
+Epoch 7/15
+W0000 00:00:1796606114.904847  639798 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 6s - 39ms/step - acc: 0.2047 - loss: 3.3865 - val_acc: 0.2010 - val_loss: 3.3802
+Epoch 8/15
+157/157 - 6s - 40ms/step - acc: 0.2222 - loss: 3.2672 - val_acc: 0.2115 - val_loss: 3.3585
+Epoch 9/15
+157/157 - 6s - 40ms/step - acc: 0.2446 - loss: 3.1439 - val_acc: 0.2200 - val_loss: 3.3215
+Epoch 10/15
+prediction [('turtle', 0.019908985123038292), ('cra', 0.03625861182808876)]
+157/157 - 6s - 41ms/step - acc: 0.2655 - loss: 2.9900 - val_acc: 0.2245 - val_loss: 3.3001
+Epoch 11/15
+157/157 - 6s - 40ms/step - acc: 0.2833 - loss: 2.8974 - val_acc: 0.2370 - val_loss: 3.2669
+Epoch 12/15
+157/157 - 6s - 41ms/step - acc: 0.2997 - loss: 2.7957 - val_acc: 0.2285 - val_loss: 3.3017
+Epoch 13/15
+157/157 - 10s - 61ms/step - acc: 0.3219 - loss: 2.6830 - val_acc: 0.2465 - val_loss: 3.2564
+Epoch 14/15
+157/157 - 11s - 69ms/step - acc: 0.3391 - loss: 2.5817 - val_acc: 0.2470 - val_loss: 3.2607
+Epoch 15/15
+prediction [('turtle', 0.001134805497713387), ('streetcar', 0.01187623105943203)]
+157/157 - 6s - 39ms/step - acc: 0.3489 - loss: 2.5231 - val_acc: 0.2550 - val_loss: 3.3279
+W20_DO50
+Epoch 1/15
+W0000 00:00:1796606185.481005  639798 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 7s - 44ms/step - acc: 0.0146 - loss: 5.7992 - val_acc: 0.0060 - val_loss: 4.7222
+Epoch 2/15
+157/157 - 6s - 38ms/step - acc: 0.0231 - loss: 5.3705 - val_acc: 0.0165 - val_loss: 4.5773
+Epoch 3/15
+157/157 - 6s - 39ms/step - acc: 0.0387 - loss: 5.0179 - val_acc: 0.0425 - val_loss: 4.3665
+Epoch 4/15
+157/157 - 6s - 38ms/step - acc: 0.0483 - loss: 4.7772 - val_acc: 0.0565 - val_loss: 4.1533
+Epoch 5/15
+prediction [('ray', 0.024677740409970284), ('cup', 0.018082186579704285)]
+157/157 - 11s - 68ms/step - acc: 0.0591 - loss: 4.5708 - val_acc: 0.0770 - val_loss: 4.0218
+Epoch 6/15
+157/157 - 6s - 40ms/step - acc: 0.0663 - loss: 4.4118 - val_acc: 0.0875 - val_loss: 3.9463
+Epoch 7/15
+157/157 - 6s - 40ms/step - acc: 0.0780 - loss: 4.3033 - val_acc: 0.1030 - val_loss: 3.8838
+Epoch 8/15
+157/157 - 6s - 40ms/step - acc: 0.0889 - loss: 4.1532 - val_acc: 0.1145 - val_loss: 3.7902
+Epoch 9/15
+W0000 00:00:1796606233.650520  639798 op_level_cost_estimator.cc:743] Invalid device specifications for CPU: type: "CPU" model: "0" num_cores: 8 environment { key: "cpu_instruction_set" value: "ARM NEON" } environment { key: "eigen" value: "3.4.90" } l1_cache_size: 16384 l2_cache_size: 524288 l3_cache_size: 524288 memory_size: 268435456
+157/157 - 6s - 40ms/step - acc: 0.1025 - loss: 4.0844 - val_acc: 0.1320 - val_loss: 3.7382
+Epoch 10/15
+prediction [('turtle', 0.005445658694952726), ('bed', 0.011270826682448387)]
+157/157 - 7s - 43ms/step - acc: 0.1128 - loss: 3.9572 - val_acc: 0.1410 - val_loss: 3.6805
+Epoch 11/15
+157/157 - 6s - 38ms/step - acc: 0.1179 - loss: 3.8881 - val_acc: 0.1620 - val_loss: 3.6085
+Epoch 12/15
+157/157 - 6s - 39ms/step - acc: 0.1304 - loss: 3.7806 - val_acc: 0.1665 - val_loss: 3.5512
+Epoch 13/15
+157/157 - 5s - 32ms/step - acc: 0.1465 - loss: 3.6974 - val_acc: 0.1665 - val_loss: 3.5709
+Epoch 14/15
+157/157 - 6s - 38ms/step - acc: 0.1545 - loss: 3.6007 - val_acc: 0.1875 - val_loss: 3.4825
+Epoch 15/15
+prediction [('pine_tree', 0.0021652493160218), ('bed', 0.03337431699037552)]
+157/157 - 7s - 42ms/step - acc: 0.1638 - loss: 3.5624 - val_acc: 0.1915 - val_loss: 3.4266

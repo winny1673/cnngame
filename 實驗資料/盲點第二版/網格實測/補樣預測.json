@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "W1_DO30_E10",
+    "dataset": "CIFAR100",
+    "epochs": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.3,
+    "patience": null,
+    "weight": 1.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.008031393401324749,
+        "top5": [
+          {
+            "label": "porcupine",
+            "score": 0.09851903468370438
+          },
+          {
+            "label": "keyboard",
+            "score": 0.08546257019042969
+          },
+          {
+            "label": "raccoon",
+            "score": 0.06968047469854355
+          },
+          {
+            "label": "tiger",
+            "score": 0.059217508882284164
+          },
+          {
+            "label": "bus",
+            "score": 0.053803518414497375
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.011188998818397522,
+        "top5": [
+          {
+            "label": "bus",
+            "score": 0.13183535635471344
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.08412107080221176
+          },
+          {
+            "label": "tractor",
+            "score": 0.07574964314699173
+          },
+          {
+            "label": "poppy",
+            "score": 0.05524420738220215
+          },
+          {
+            "label": "streetcar",
+            "score": 0.045375410467386246
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W1_DO30_E15",
+    "dataset": "CIFAR100",
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.3,
+    "patience": null,
+    "weight": 1.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.0015400723787024617,
+        "top5": [
+          {
+            "label": "streetcar",
+            "score": 0.13834622502326965
+          },
+          {
+            "label": "bus",
+            "score": 0.13054414093494415
+          },
+          {
+            "label": "keyboard",
+            "score": 0.12101183831691742
+          },
+          {
+            "label": "bicycle",
+            "score": 0.09612233936786652
+          },
+          {
+            "label": "lobster",
+            "score": 0.06974554806947708
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.006978625897318125,
+        "top5": [
+          {
+            "label": "tractor",
+            "score": 0.19509802758693695
+          },
+          {
+            "label": "bus",
+            "score": 0.10612475872039795
+          },
+          {
+            "label": "motorcycle",
+            "score": 0.10187818855047226
+          },
+          {
+            "label": "bee",
+            "score": 0.06340120732784271
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.06324406713247299
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W1_DO30_E5",
+    "dataset": "CIFAR100",
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.3,
+    "patience": null,
+    "weight": 1.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.0102617172524333,
+        "top5": [
+          {
+            "label": "porcupine",
+            "score": 0.08109826594591141
+          },
+          {
+            "label": "tiger",
+            "score": 0.07231888920068741
+          },
+          {
+            "label": "maple_tree",
+            "score": 0.039527565240859985
+          },
+          {
+            "label": "mountain",
+            "score": 0.03470658138394356
+          },
+          {
+            "label": "raccoon",
+            "score": 0.03269317373633385
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.006299618165940046,
+        "top5": [
+          {
+            "label": "tiger",
+            "score": 0.0644214004278183
+          },
+          {
+            "label": "rose",
+            "score": 0.06006245315074921
+          },
+          {
+            "label": "poppy",
+            "score": 0.05218227952718735
+          },
+          {
+            "label": "tractor",
+            "score": 0.0473027266561985
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.04724922776222229
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W2_DO50_E10",
+    "dataset": "CIFAR100",
+    "epochs": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 2.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.020274080336093903,
+        "top5": [
+          {
+            "label": "willow_tree",
+            "score": 0.04880313575267792
+          },
+          {
+            "label": "chimpanzee",
+            "score": 0.04418537765741348
+          },
+          {
+            "label": "telephone",
+            "score": 0.042606472969055176
+          },
+          {
+            "label": "porcupine",
+            "score": 0.027245985344052315
+          },
+          {
+            "label": "oak_tree",
+            "score": 0.026517482474446297
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.041002415120601654,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.06528274714946747
+          },
+          {
+            "label": "orange",
+            "score": 0.05235675722360611
+          },
+          {
+            "label": "bus",
+            "score": 0.04530952125787735
+          },
+          {
+            "label": "lobster",
+            "score": 0.041420191526412964
+          },
+          {
+            "label": "telephone",
+            "score": 0.041002415120601654
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W2_DO50_E15",
+    "dataset": "CIFAR100",
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 2.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.01879912056028843,
+        "top5": [
+          {
+            "label": "telephone",
+            "score": 0.04298871010541916
+          },
+          {
+            "label": "possum",
+            "score": 0.0347798615694046
+          },
+          {
+            "label": "boy",
+            "score": 0.033039260655641556
+          },
+          {
+            "label": "woman",
+            "score": 0.03223257511854172
+          },
+          {
+            "label": "porcupine",
+            "score": 0.028857002034783363
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.03356248512864113,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.10422510653734207
+          },
+          {
+            "label": "tiger",
+            "score": 0.06852852553129196
+          },
+          {
+            "label": "bus",
+            "score": 0.05747934803366661
+          },
+          {
+            "label": "rose",
+            "score": 0.05341588705778122
+          },
+          {
+            "label": "clock",
+            "score": 0.048778925091028214
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W2_DO50_E5",
+    "dataset": "CIFAR100",
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 2.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.00894213281571865,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.03335333988070488
+          },
+          {
+            "label": "orange",
+            "score": 0.030199933797121048
+          },
+          {
+            "label": "sunflower",
+            "score": 0.028651414439082146
+          },
+          {
+            "label": "turtle",
+            "score": 0.023941027000546455
+          },
+          {
+            "label": "poppy",
+            "score": 0.023317666724324226
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.012926550582051277,
+        "top5": [
+          {
+            "label": "poppy",
+            "score": 0.06474687904119492
+          },
+          {
+            "label": "rose",
+            "score": 0.055301498621702194
+          },
+          {
+            "label": "orange",
+            "score": 0.04626122862100601
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.04159187898039818
+          },
+          {
+            "label": "tulip",
+            "score": 0.038070421665906906
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W3_DO50_E10",
+    "dataset": "CIFAR100",
+    "epochs": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 3.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.053989674896001816,
+        "top5": [
+          {
+            "label": "cup",
+            "score": 0.053989674896001816
+          },
+          {
+            "label": "maple_tree",
+            "score": 0.05143541842699051
+          },
+          {
+            "label": "willow_tree",
+            "score": 0.050585318356752396
+          },
+          {
+            "label": "sunflower",
+            "score": 0.04689040035009384
+          },
+          {
+            "label": "forest",
+            "score": 0.04338135942816734
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.0382685549557209,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.07466429471969604
+          },
+          {
+            "label": "rose",
+            "score": 0.06972379237413406
+          },
+          {
+            "label": "orange",
+            "score": 0.06054820120334625
+          },
+          {
+            "label": "telephone",
+            "score": 0.0382685549557209
+          },
+          {
+            "label": "bus",
+            "score": 0.03329859673976898
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W3_DO50_E15",
+    "dataset": "CIFAR100",
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 3.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.012318382039666176,
+        "top5": [
+          {
+            "label": "bee",
+            "score": 0.09698675572872162
+          },
+          {
+            "label": "tiger",
+            "score": 0.08413365483283997
+          },
+          {
+            "label": "forest",
+            "score": 0.04808267578482628
+          },
+          {
+            "label": "maple_tree",
+            "score": 0.047954391688108444
+          },
+          {
+            "label": "leopard",
+            "score": 0.0475129559636116
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.09873130172491074,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.14224301278591156
+          },
+          {
+            "label": "telephone",
+            "score": 0.09873130172491074
+          },
+          {
+            "label": "rose",
+            "score": 0.09469616413116455
+          },
+          {
+            "label": "poppy",
+            "score": 0.050095319747924805
+          },
+          {
+            "label": "can",
+            "score": 0.04571492597460747
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W3_DO50_E5",
+    "dataset": "CIFAR100",
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 3.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.04641246423125267,
+        "top5": [
+          {
+            "label": "cup",
+            "score": 0.04641246423125267
+          },
+          {
+            "label": "maple_tree",
+            "score": 0.04337173327803612
+          },
+          {
+            "label": "forest",
+            "score": 0.03255767747759819
+          },
+          {
+            "label": "cattle",
+            "score": 0.026210017502307892
+          },
+          {
+            "label": "train",
+            "score": 0.025884559378027916
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.016268618404865265,
+        "top5": [
+          {
+            "label": "orange",
+            "score": 0.06294643133878708
+          },
+          {
+            "label": "poppy",
+            "score": 0.05223254859447479
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.044966310262680054
+          },
+          {
+            "label": "rose",
+            "score": 0.04426930472254753
+          },
+          {
+            "label": "tulip",
+            "score": 0.03145497292280197
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W4_DO50_E10",
+    "dataset": "CIFAR100",
+    "epochs": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 4.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.01823502779006958,
+        "top5": [
+          {
+            "label": "orange",
+            "score": 0.06773851066827774
+          },
+          {
+            "label": "pickup_truck",
+            "score": 0.05418938770890236
+          },
+          {
+            "label": "sunflower",
+            "score": 0.04964836314320564
+          },
+          {
+            "label": "bee",
+            "score": 0.03234129399061203
+          },
+          {
+            "label": "couch",
+            "score": 0.031243253499269485
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.026648277416825294,
+        "top5": [
+          {
+            "label": "orange",
+            "score": 0.034073129296302795
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.03330225870013237
+          },
+          {
+            "label": "pear",
+            "score": 0.03311625495553017
+          },
+          {
+            "label": "apple",
+            "score": 0.03009660355746746
+          },
+          {
+            "label": "bus",
+            "score": 0.02965891733765602
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W4_DO50_E15",
+    "dataset": "CIFAR100",
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 4.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.013179849833250046,
+        "top5": [
+          {
+            "label": "sunflower",
+            "score": 0.04116204380989075
+          },
+          {
+            "label": "orange",
+            "score": 0.03496586158871651
+          },
+          {
+            "label": "willow_tree",
+            "score": 0.03263925760984421
+          },
+          {
+            "label": "apple",
+            "score": 0.027776286005973816
+          },
+          {
+            "label": "maple_tree",
+            "score": 0.027390459552407265
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.03727840259671211,
+        "top5": [
+          {
+            "label": "streetcar",
+            "score": 0.047008220106363297
+          },
+          {
+            "label": "clock",
+            "score": 0.04112759605050087
+          },
+          {
+            "label": "telephone",
+            "score": 0.03727840259671211
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.034276850521564484
+          },
+          {
+            "label": "bus",
+            "score": 0.03337715193629265
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W4_DO50_E5",
+    "dataset": "CIFAR100",
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 4.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.03168731927871704,
+        "top5": [
+          {
+            "label": "orange",
+            "score": 0.06491788476705551
+          },
+          {
+            "label": "apple",
+            "score": 0.03659776598215103
+          },
+          {
+            "label": "cup",
+            "score": 0.03168731927871704
+          },
+          {
+            "label": "sunflower",
+            "score": 0.03099888004362583
+          },
+          {
+            "label": "turtle",
+            "score": 0.028283806517720222
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.01501318160444498,
+        "top5": [
+          {
+            "label": "orange",
+            "score": 0.04125957563519478
+          },
+          {
+            "label": "poppy",
+            "score": 0.04064072296023369
+          },
+          {
+            "label": "sunflower",
+            "score": 0.03972674906253815
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.035129375755786896
+          },
+          {
+            "label": "rose",
+            "score": 0.030064458027482033
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W5_DO20_E10",
+    "dataset": "CIFAR100",
+    "epochs": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.2,
+    "patience": null,
+    "weight": 5.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.07379267364740372,
+        "top5": [
+          {
+            "label": "forest",
+            "score": 0.07440152019262314
+          },
+          {
+            "label": "cup",
+            "score": 0.07379267364740372
+          },
+          {
+            "label": "chimpanzee",
+            "score": 0.06890549510717392
+          },
+          {
+            "label": "porcupine",
+            "score": 0.06505823880434036
+          },
+          {
+            "label": "bus",
+            "score": 0.06209426373243332
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.05979890748858452,
+        "top5": [
+          {
+            "label": "bus",
+            "score": 0.13892774283885956
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.10472772270441055
+          },
+          {
+            "label": "telephone",
+            "score": 0.05979890748858452
+          },
+          {
+            "label": "streetcar",
+            "score": 0.050849881023168564
+          },
+          {
+            "label": "poppy",
+            "score": 0.040317922830581665
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W5_DO20_E15",
+    "dataset": "CIFAR100",
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.2,
+    "patience": null,
+    "weight": 5.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.012675173580646515,
+        "top5": [
+          {
+            "label": "raccoon",
+            "score": 0.14361970126628876
+          },
+          {
+            "label": "chimpanzee",
+            "score": 0.08154752850532532
+          },
+          {
+            "label": "tiger",
+            "score": 0.0768938660621643
+          },
+          {
+            "label": "boy",
+            "score": 0.07337295264005661
+          },
+          {
+            "label": "porcupine",
+            "score": 0.07102290540933609
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.030926506966352463,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.15886874496936798
+          },
+          {
+            "label": "bus",
+            "score": 0.13642141222953796
+          },
+          {
+            "label": "bowl",
+            "score": 0.06427611410617828
+          },
+          {
+            "label": "streetcar",
+            "score": 0.045850060880184174
+          },
+          {
+            "label": "cra",
+            "score": 0.042466919869184494
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W5_DO20_E5",
+    "dataset": "CIFAR100",
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.2,
+    "patience": null,
+    "weight": 5.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.049252353608608246,
+        "top5": [
+          {
+            "label": "telephone",
+            "score": 0.05787089839577675
+          },
+          {
+            "label": "cup",
+            "score": 0.049252353608608246
+          },
+          {
+            "label": "porcupine",
+            "score": 0.048701211810112
+          },
+          {
+            "label": "cattle",
+            "score": 0.04296417534351349
+          },
+          {
+            "label": "forest",
+            "score": 0.035404473543167114
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.03261997923254967,
+        "top5": [
+          {
+            "label": "poppy",
+            "score": 0.050174780189991
+          },
+          {
+            "label": "rose",
+            "score": 0.046073559671640396
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.03979547694325447
+          },
+          {
+            "label": "pear",
+            "score": 0.03979047015309334
+          },
+          {
+            "label": "bus",
+            "score": 0.03672131150960922
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W5_DO50_E10",
+    "dataset": "CIFAR100",
+    "epochs": 10,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 5.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.03161940723657608,
+        "top5": [
+          {
+            "label": "couch",
+            "score": 0.04148288071155548
+          },
+          {
+            "label": "orange",
+            "score": 0.039545267820358276
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.03545989841222763
+          },
+          {
+            "label": "apple",
+            "score": 0.03205351158976555
+          },
+          {
+            "label": "cup",
+            "score": 0.03161940723657608
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.03692198172211647,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.08087565749883652
+          },
+          {
+            "label": "rose",
+            "score": 0.05713679641485214
+          },
+          {
+            "label": "apple",
+            "score": 0.04500901699066162
+          },
+          {
+            "label": "orange",
+            "score": 0.04053014889359474
+          },
+          {
+            "label": "telephone",
+            "score": 0.03692198172211647
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W5_DO50_E15",
+    "dataset": "CIFAR100",
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 5.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.018433889374136925,
+        "top5": [
+          {
+            "label": "couch",
+            "score": 0.06499268859624863
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.04257185384631157
+          },
+          {
+            "label": "willow_tree",
+            "score": 0.04137490317225456
+          },
+          {
+            "label": "apple",
+            "score": 0.03503505513072014
+          },
+          {
+            "label": "porcupine",
+            "score": 0.03370426222681999
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.08039280772209167,
+        "top5": [
+          {
+            "label": "sweet_pepper",
+            "score": 0.15078946948051453
+          },
+          {
+            "label": "apple",
+            "score": 0.08558988571166992
+          },
+          {
+            "label": "telephone",
+            "score": 0.08039280772209167
+          },
+          {
+            "label": "orange",
+            "score": 0.06089314445853233
+          },
+          {
+            "label": "rose",
+            "score": 0.05074547976255417
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "W5_DO50_E5",
+    "dataset": "CIFAR100",
+    "epochs": 5,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "dropout_rate": 0.5,
+    "patience": null,
+    "weight": 5.0,
+    "extra_samples": 768,
+    "normalization": "per_image_channel_zscore",
+    "evidence": [
+      {
+        "file": "cup.png",
+        "sha256": "692e4d6507911dcaec7f88b05b3fa3c5811c4044d1bcb39d38bfadb20e0896b3",
+        "truth": "cup",
+        "target_score": 0.04407742619514465,
+        "top5": [
+          {
+            "label": "orange",
+            "score": 0.04824559763073921
+          },
+          {
+            "label": "cup",
+            "score": 0.04407742619514465
+          },
+          {
+            "label": "maple_tree",
+            "score": 0.03457903116941452
+          },
+          {
+            "label": "sunflower",
+            "score": 0.03334241360425949
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.030887503176927567
+          }
+        ]
+      },
+      {
+        "file": "telephone.png",
+        "sha256": "b12da5b6bd8e47c7c21d089c313d18dbee9e1a186e475a03fab71692ab86f0ac",
+        "truth": "telephone",
+        "target_score": 0.017370149493217468,
+        "top5": [
+          {
+            "label": "poppy",
+            "score": 0.05072345584630966
+          },
+          {
+            "label": "rose",
+            "score": 0.04542385786771774
+          },
+          {
+            "label": "sunflower",
+            "score": 0.04048839211463928
+          },
+          {
+            "label": "sweet_pepper",
+            "score": 0.0321480818092823
+          },
+          {
+            "label": "orange",
+            "score": 0.03182337433099747
+          }
+        ]
+      }
+    ]
+  }
+]
